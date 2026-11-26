@@ -10,31 +10,59 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-    <!-- меню (одинаковое на всех страницах) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    
+    <nav class="navbar navbar-expand-xl navbar-dark bg-dark sticky-top">
         <div class="container">
             <a class="navbar-brand" href="/">Магазин техники Nexus</a>
-            <ul class="navbar-nav flex-row">
-                <li class="nav-item"><a class="nav-link me-3" href="/">Главная</a></li>
-                <li class="nav-item"><a class="nav-link me-3" href="/#catalog">Каталог</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
-            </ul>
-            <div class="d-flex">
-                <form class="d-flex" role="search" action="/#catalog" method="get">
-                    <input class="form-control me-2" type="search" name="q" value="{{ q or '' }}" placeholder="Поиск" aria-label="Search">
+
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#catalog">Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                </ul>
+
+                <form class="d-flex my-2 my-xl-0 me-xl-3" role="search" action="/#catalog" method="get">
+                    <input class="form-control me-2 search-input" type="search" name="q" value="{{ q or '' }}" placeholder="Поиск" aria-label="Search">
                     <button class="btn btn-outline-success" type="submit">Найти</button>
                 </form>
-                <a href="/register" class="btn btn-warning ms-2">Регистрация</a>
+
+                <div class="d-flex align-items-center gap-2 text-nowrap">
+                    <a href="/cart" class="btn btn-primary">
+                        <i class="bi bi-cart3"></i> Корзина
+                        <span class="badge bg-light text-dark">{{ cart_count }}</span>
+                    </a>
+
+                    {% if current_user %}
+                    <span class="text-white"><i class="bi bi-person-circle"></i> {{ current_user }}</span>
+                    <a href="/logout" class="btn btn-outline-light">Выйти</a>
+                    {% else %}
+                    <a href="/login" class="btn btn-outline-light">Войти</a>
+                    <a href="/register" class="btn btn-warning">Регистрация</a>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- сюда подставляется содержимое каждой страницы -->
-    <main class="flex-grow-1">
+    
+    {% if flash %}
+    <div class="container mt-3">
+        <div class="alert alert-{{ flash[0] }} mb-0">{{ flash[1] }}</div>
+    </div>
+    {% endif %}
+
+    
+    <main class="flex-grow-1 {% block main_class %}{% endblock %}">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- подвал (тоже одинаковый на всех страницах) -->
+    
     <footer class="bg-dark text-white pt-5" id="contacts">
         <div class="container">
             <div class="row">
@@ -47,7 +75,7 @@
                 <div class="col-md-4 mb-4">
                     <h5>Контакты</h5>
                     <p>Телефон: 8 800 555 35 67</p>
-                    <p>Почта: levsvetel@gmail.ru</p>
+                    <p>Почта: levsvetel@gmail.com</p>
                     <p>Работаем каждый день с 9:00 до 21:00</p>
                 </div>
 

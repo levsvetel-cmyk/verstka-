@@ -2,7 +2,6 @@ body {
     background-color: #f5f5f5;
 }
 
-/* карточки товаров */
 .card {
     border: 1px solid #ccc;
     border-radius: 10px;
@@ -10,7 +9,6 @@ body {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* при наведении карточка немного поднимается */
 .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
@@ -32,7 +30,6 @@ body {
     background-color: white;
 }
 
-/* большой блок с картинкой сверху */
 .banner {
     background-color: #2c3e50;
     background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("img/banner.jpg");
@@ -51,7 +48,7 @@ body {
     margin-bottom: 25px;
 }
 
-/* блок с преимуществами */
+
 .features {
     background-color: white;
 }
@@ -61,7 +58,7 @@ body {
     color: #3498db;
 }
 
-/* форма регистрации */
+
 .form-box {
     max-width: 450px;
     margin: 50px auto;
@@ -71,7 +68,7 @@ body {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-/* подвал */
+
 footer p {
     margin-bottom: 5px;
 }
@@ -94,8 +91,55 @@ footer a:hover {
     color: white;
 }
 
+.auth-page {
+    background: linear-gradient(135deg, #0a1f44, #1e4d92, #4a90e2);
+    padding: 20px 0;
+}
+
 .footer-bottom {
     background-color: #1a1d20;
     color: #aaa;
     font-size: 14px;
+}
+
+.features-img {
+    height: 360px;
+    border-radius: 12px;
+    background-color: #2c3e50;
+    background-image: url("img/hands.jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+.search-input {
+    width: 150px;
+}
+
+.auth-card {
+    max-width: 900px;
+    margin: 50px auto;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.auth-side {
+    background-color: #2c3e50;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("img/banner.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.cart-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.empty-cart i {
+    font-size: 60px;
+    color: #aaa;
 }
